@@ -10,6 +10,7 @@ Each subfolder under `agents/memory/backends/` is a pluggable memory backend. Sw
   multi-tenant isolation via `user_credentials` or `credential_provider` with
   optional `tenant_id` and `client_pool`).
 - `honcho/` - optional remote Honcho backend over HTTP: user-model memory (representations built by Honcho's server-side deriver; no local LLM calls). Workspace-per-user isolation with per-user overrides.
+- `synap/` - optional remote backend over HTTP for Synap Cloud or a self-hosted Synap Core server: extraction runs on the Synap server (no local LLM calls), per-user isolation by `user_id`, and working fact CRUD (create, edit, delete) on the Settings page.
 
 This guide tells you **which files to touch** when you change, swap, or add a memory system. Paths are relative to `backend/` unless noted.
 

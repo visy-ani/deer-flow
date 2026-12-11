@@ -122,6 +122,16 @@ other messages in the batch can still be captured.
 Fact CRUD and Settings-page fact editing are not available for this backend. See
 the [Honcho backend guide](../../backend/packages/harness/deerflow/agents/memory/backends/honcho/README.md).
 
+An opt-in `synap` backend is available for Synap Cloud or a self-hosted Synap
+Core server. Synap extracts memories from the conversation on its own server,
+so the backend makes no LLM calls locally. Each DeerFlow user maps to a Synap
+`user_id`; a missing user id fails closed instead of falling back to a shared
+bucket. Unlike the Honcho and mem0 backends, the Settings page can add, edit and
+delete facts: Synap decides what is stored, so an added fact may be reworded and
+an edit changes the text only (Synap assigns category and confidence). Memory is
+not isolated per agent. See the
+[Synap backend guide](../../backend/packages/harness/deerflow/agents/memory/backends/synap/README.md).
+
 Memory updates now skip duplicate fact entries at apply time, so repeated preferences and context do not accumulate endlessly across sessions.
 Legacy memory files are normalized when read or imported, including recoverable fact metadata, so older local data remains usable as the schema evolves. Frontend and backend normalization use confidence `0.5` when missing or invalid, default blank sources to `unknown`, and trim fact content. A stored confidence that cannot become a finite float, such as an unbounded JSON integer in a hand-edited file, also falls back to `0.5` instead of failing a memory read, import, prompt build or relevance ranking.
 

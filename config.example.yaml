@@ -2785,6 +2785,19 @@ memory:
   #   # workspace_overrides: {}    # map specific user ids to custom workspaces
   #   # user_peer_overrides: {}    # map specific user ids to custom peer names
   #   assistant_peer: deerflow
+  #
+  # Synap example (replace this DeerMem backend_config block when
+  # manager_class is synap). This remote HTTP adapter talks to Synap Cloud or
+  # to a self-hosted Synap Core server; extraction runs on the Synap server, so
+  # there are no local LLM calls. Facts can be created, edited and deleted from
+  # the Settings page.
+  #
+  # backend_config:
+  #   base_url: http://localhost:8000   # a self-hosted Synap Core server, or your Synap Cloud server
+  #   # api_key: $SYNAP_API_KEY         # Synap Cloud, or Core started with SYNAP_API_TOKEN; plain-http + api_key needs allow_insecure_http: true
+  #   # customer_id: acme               # only for a Synap instance that requires a customer id (B2B)
+  #   max_injection_chars: 6000
+  #   create_fact_wait_seconds: 20      # create_fact waits this long for Synap's extraction to name the new fact
   backend_config:
     storage_path: ""            # empty = deer-flow base_dir (factory injects absolute runtime_home); a non-empty path is the root DIRECTORY (per-user memory under {storage_path}/users/{uid}/memory.json)
     storage_class: file         # file (default) or a dotted MemoryStorage class path; invalid persistent backends fail fast

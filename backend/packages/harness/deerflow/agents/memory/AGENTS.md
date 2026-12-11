@@ -3,14 +3,14 @@
 Memory capture, storage, retrieval, prompt injection and the model-driven memory
 tools. `manager.py` defines the backend-neutral `MemoryManager` contract.
 `backends/deermem/` is the default local backend. `backends/mem0/`,
-`backends/openviking/` and `backends/honcho/` are optional remote adapters.
+`backends/openviking/`, `backends/honcho/` and `backends/synap/` are optional remote adapters.
 Configuration fields are defined in the config models; they are not repeated here.
 
 ## Verify
 
 ```bash
 cd backend
-python -m pytest tests -q -k "memory or deermem or mem0 or honcho or openviking"
+python -m pytest tests -q -k "memory or deermem or mem0 or honcho or openviking or synap"
 make test-blocking-io
 ```
 
